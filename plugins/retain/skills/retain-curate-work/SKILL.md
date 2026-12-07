@@ -19,7 +19,7 @@ The user asked for this curation, so changing their packets is the point of it, 
 
 ## 1. Say what is covered
 
-Open with one or two lines naming the repository (`repo` from the list) and the counts from `totals`: how many of the user's Working packets (`building`) are in this repository (`here`) and how many in all (`all`), and how many built packets (`done`) are waiting to be archived here. Say that packets of other repositories are not covered and are curated from a checkout of theirs. For example: "Curating github.com/acme/app: 12 of your 65 Working packets are here, and 2 built ones wait to be archived. The other 53 belong to other repositories."
+Open with one or two lines naming the repository (`repo` from the list) and the counts from `totals`: how many of the user's Working packets (`building`) are in this repository (`here`) and how many in all (`all`), and how many built packets (`done`) are waiting to be archived here. Say that packets of other repositories are not covered and are curated from a checkout of theirs. A packet that lists several repositories is covered here and in each of the others, so it counts in each. For example: "Curating github.com/acme/app: 12 of your 65 Working packets list this repository, and 2 built ones wait to be archived. The other 53 belong to other repositories."
 
 ## 2. Take the next four
 
@@ -30,7 +30,7 @@ From the listed packets, oldest change first, skip the ones the user kept (below
 For each of the four, gather the evidence, reading only:
 
 - **Progress:** `done` of `total` from the list. `retain packet status <id>` gives the local copy's folder (`local.dir`) when it was pulled on this computer.
-- **Tasks still open:** read `tasks.md` from the local copy, or from Retain's copy (`retain packet pull <id>`) when there is none. For each unchecked task, look in the code for whether it was done: a short search for the names it mentions, not a full review. When neither copy is here, say the tasks were not read.
+- **Tasks still open:** read `tasks.md` from the local copy, or from Retain's copy (`retain packet pull <id>`) when there is none. For each unchecked task, look in the code for whether it was done: a short search for the names it mentions, not a full review. In a packet that lists several repositories, check only the tasks tagged with this repository (`[repo: …]`); say the others were not read here, and never open another repository's files. When neither copy is here, say the tasks were not read.
 - **Pull requests:** the list's `pullRequests` with their state. `gh pr view <url> --json state,mergedAt` reads one's current state when `gh` is available.
 - **Someone building it:** the list's `claim`, when it is not null and its `expiresAt` is still ahead: a live claim by the build named in it (`agent`, `device`, `branch`).
 
@@ -39,7 +39,7 @@ For each of the four, gather the evidence, reading only:
 One recommendation per packet, in this order:
 
 - A live claim, or a pull request is open → **Keep**: it is in flight. A claimed packet is never archived or dropped: do not ask about it, and name its holder as the evidence ("Claude Code on MacBook holds it, renewed 4 min ago").
-- Every task is done, or the unchecked ones are in the code, or its pull request merged and what is left is trivial → **Archive**: it is built.
+- Every task is done, or the unchecked ones are in the code, or its pull request merged and what is left is trivial → **Archive**: it is built. Another repository's unchecked tasks were not read here, so they are not evidence of either: recommend Archive for such a packet only when its pull requests show that work merged, and name them.
 - Real tasks are left and the work still makes sense → **Finish**.
 - No real progress, superseded by other work, or no longer wanted → **Drop**.
 
@@ -56,11 +56,11 @@ A packet the user did not answer for is Keep for this run, and is not recorded a
 
 ## 6. Carry it out
 
-Each decision on its own. Report what each command returned, and when one fails, say so and go on with the others.
+Each decision on its own. Report what each command returned, and when one fails, say so and go on with the others. Archive and Drop act on the whole packet, in every repository it lists.
 
 - **Archive:** `retain packet archive <id>` in the checkout, for every format, with `--force` when tasks are unchecked, which records them as open in the snapshot. It needs no local copy. Retain holds the archive state; there is no repository folder to tidy.
 - **Drop:** `retain packet drop <id> --reason "<the reason>"`. If the checkout still has the change's `openspec/changes/<name>` folder, it deletes it too, and refuses while that folder has uncommitted changes; show the files it names and leave it. Say the deletion is the user's to commit. Say that `retain packet restore <id>` brings a dropped packet back.
-- **Finish:** change nothing. List `/retain:apply <name>` for each, to run one at a time, each in its own session or worktree.
+- **Finish:** change nothing. List `/retain:apply <name>` for each, to run one at a time, each in its own session or worktree. When a packet's open tasks are tagged with another repository, say to run it in a checkout of that one.
 - **Keep:** change nothing in Retain. Record it as kept (below).
 
 Then say what is next: "Run /retain:curate-work again for the next four (8 left)".

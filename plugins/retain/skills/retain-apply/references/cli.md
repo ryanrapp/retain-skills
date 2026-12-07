@@ -1,6 +1,6 @@
 # retain-apply: retain CLI
 
-Building a Retain build packet. Apply needs the retain CLI: the packet is pulled into the packet root, its requirements and tasks are written and validated, pushed back, and then built.
+Building a Retain build packet. Apply needs the retain CLI: the packet is pulled into the packet root, its requirements and tasks are written and validated, pushed back, and then built. In a packet that lists several repositories, only the tasks of this checkout's repository are built here.
 
 The `retain` CLI is installed at `~/.local/bin/retain` by Retain's setup for Claude Code or Codex (in the Retain Mac app, Settings > AI assistants) or by the Retain desktop app. It may not be on `PATH`, so call `$HOME/.local/bin/retain` when `retain` is not found.
 
@@ -16,13 +16,14 @@ If it is in neither place, or it answers `unrecognized subcommand` for a command
 | To | Command |
 |---|---|
 | Write the packet's files into its folder under the packet root and link it to its thread | `retain packet pull` |
+| List the repositories a packet changes, or add this checkout's repository once the user says it is part of the change | `retain packet repos` |
 | Read the instruction, template and dependencies for one part | `retain packet instructions` |
 | Validate the packet folder; every issue has a rule, a message and a fix | `retain packet validate` |
 | Send the parts written here back to Retain | `retain packet push` |
 | Check the packets it builds on before building: whether each has a pull request to stack onto, and the branch the build starts from | `retain packet deps` |
 | Claim the packet for this build so no other agent builds it at the same time | `retain packet claim` |
 | End this build's claim when stopping before the last task | `retain packet release` |
-| Tell Retain about this build: its pull request, and the agent's session when the CLI cannot see it | `retain packet session` |
+| Tell Retain about this build: the pull request it opened in this checkout's repository, and the agent's session when the CLI cannot see it | `retain packet session` |
 | Read the packet's state, progress and local folder | `retain packet status` |
 | Freeze the finished packet as a snapshot of what was built | `retain packet archive` |
 | Send task progress to Retain | `retain sync` |
@@ -30,6 +31,7 @@ If it is in neither place, or it answers `unrecognized subcommand` for a command
 ## What each command is for
 
 - `retain packet pull`: Write a build packet's files into its folder under the packet root (outside the repo unless configured), link it to its thread, and report what is missing and how far the checkout has moved since the design. Flags: `--dir`, `--force`, `--exclude`.
+- `retain packet repos`: The repositories a packet changes, with no primary: it can be pulled and built in a checkout of any of them. --add lists another (with this checkout's commit when run in a checkout of it); --remove takes one off, refused with repo_in_use while a pull request, a build or a task's [repo: …] tag names it, and refused for the last one. Flags: `--add`, `--remove`, `--dir`.
 - `retain packet instructions`: The instruction, template, dependencies and unlocks for one packet part (proposal, design, requirements or tasks), read against the local copy when it has been pulled. Flags: `--packet`, `--dir`.
 - `retain packet validate`: Validate a packet's parts: every issue has a rule, a message and a fix showing the expected shape. Takes a packet id (its local copy when pulled) or a packet folder. Flags: `--dir`.
 - `retain packet push`: Send the parts changed locally back to Retain. Each is validated; a part Retain changed since the pull is refused and both versions are returned. Flags: `--dir`.

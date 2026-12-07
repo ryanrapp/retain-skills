@@ -15,7 +15,7 @@ If it is in neither place, or it answers `unrecognized subcommand` for a command
 
 | To | Command |
 |---|---|
-| List this repository's Working and built packets, oldest change first, with the counts everywhere and here | `retain packet list` |
+| List the Working and built packets that list this repository, oldest change first, with the counts everywhere and here | `retain packet list` |
 | Read a packet's state and where its local copy is | `retain packet status` |
 | Pull a packet that must be archived and has no local copy here | `retain packet pull` |
 | Archive a built packet as a snapshot of what was built | `retain packet archive` |
@@ -24,7 +24,7 @@ If it is in neither place, or it answers `unrecognized subcommand` for a command
 
 ## What each command is for
 
-- `retain packet list`: This repository's packets in the states asked for, oldest work change first, each with its task progress, pull requests and when an agent last built it; with the person's counts per state across every repository and in this one. Flags: `--state`, `--repo`, `--limit`, `--cursor`.
+- `retain packet list`: The packets that list this repository (a packet of several repositories is listed in each), in the states asked for, oldest work change first, each with its task progress, pull requests and when an agent last built it; with the person's counts per state across every repository and in this one. Flags: `--state`, `--repo`, `--limit`, `--cursor`.
 - `retain packet status`: A packet's state, task progress, validation and where its local copy is. Flags: `--dir`.
 - `retain packet pull`: Write a build packet's files into its folder under the packet root (outside the repo unless configured), link it to its thread, and report what is missing and how far the checkout has moved since the design. Flags: `--dir`, `--force`, `--exclude`.
 - `retain packet archive`: Freeze a finished packet as a snapshot of what was built: records the commit range and changed files, moves the folder under archive/ and makes it read-only in Retain. Never merges into long-lived specs. A packet not pulled here, such as an imported OpenSpec change, is archived from Retain's copy of its tasks: Retain holds the archive state, whatever the repository's openspec folders say. Flags: `--dir`, `--force`.

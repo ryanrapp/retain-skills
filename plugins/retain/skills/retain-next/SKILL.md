@@ -6,7 +6,7 @@ compatibility: Requires the retain CLI and a checkout of the repository. The Ret
 
 # Build the next packet
 
-Retain knows what each of this repository's build packets is waiting on: its thread, its progress, its pull requests, how long it has waited. So Retain picks, the user confirms, and you build. Several agents may be running at once: a packet another build has claimed is never offered, and nothing is claimed until the user says yes. `references/cli.md` gives the exact commands.
+Retain knows what each build packet that lists this repository is waiting on: its thread, its progress, its pull requests, how long it has waited. So Retain picks, the user confirms, and you build. Several agents may be running at once: a packet another build has claimed is never offered, and nothing is claimed until the user says yes. `references/cli.md` gives the exact commands.
 
 ## Before anything
 
@@ -15,7 +15,7 @@ Retain knows what each of this repository's build packets is waiting on: its thr
 
 ## 1. Say what is covered
 
-One line from `repo` and `totals`: this repository only, its packets ready to build (handed-off, planned or building) that nobody holds. For example: "Looking at github.com/acme/app's packets ready to build: 7 free, 2 being built by other agents." Packets of other repositories are not covered.
+One line from `repo` and `totals`: the packets that list this repository (a packet that also lists other repositories is among them) ready to build (handed-off, planned or building) that nobody holds. For example: "Looking at github.com/acme/app's packets ready to build: 7 free, 2 being built by other agents." Packets that do not list this repository are not covered.
 
 ## 2. Nothing to build
 
@@ -23,7 +23,7 @@ When `pick` is null, say why: none is ready to build, every one is claimed by an
 
 ## 3. Ask
 
-Show the pick and each alternative: its name, title, state, `done/total` and its `reasons`, as Retain gave them, its thread's subject when it has one, and when its `dependencyBase` is not `default`, the dependency branch it would stack onto. When `totals.blocked` is above zero, say that many wait on a dependency. Then ask which to build:
+Show the pick and each alternative: its name, title, state, `done/total` and its `reasons`, as Retain gave them, its thread's subject when it has one, and when its `dependencyBase` is not `default`, the dependency branch it would stack onto. When a packet lists other repositories too, say so: only its tasks for this repository are built here. When `totals.blocked` is above zero, say that many wait on a dependency. Then ask which to build:
 
 - In Claude Code, one AskUserQuestion call with the pick (marked Recommended), each alternative, and None.
 - Elsewhere, ask in plain text and read back the one you understood.
