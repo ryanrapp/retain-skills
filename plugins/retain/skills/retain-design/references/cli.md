@@ -29,7 +29,7 @@ If it is in neither place, or it answers `unrecognized subcommand` for a command
 
 - `retain search`: Search the knowledge base. Flags: `--text`, `--text-file`, `--limit`, `--scope`, `--kind`, `--state`, `--since`, `--cursor`.
 - `retain fetch`: Read one item in full by the reference search or task list returned (thread:, memory:, task:, action:, asset:). Flags: `--detail`, `--at`, `--around`, `--window`, `--offset`.
-- `retain packet root`: Where packets are written for the current checkout and where that came from: --dir, RETAIN_PACKETS_ROOT, packets.root for this repository, packets.root, or the default under ~/.local/share/retain/packets. Flags: `--dir`.
+- `retain packet root`: Where packets are written for the current checkout and where that came from: --dir, RETAIN_PACKETS_ROOT, packets.root for this repository, packets.root, or the default under ~/.local/share/retain/packets. packetsDir is the folder a packet named <name> goes in, as <packetsDir>/<name>. Flags: `--dir`.
 - `retain packet instructions`: The instruction, template, dependencies and unlocks for one packet part (proposal, design, requirements or tasks), read against the local copy when it has been pulled. Flags: `--packet`, `--dir`.
 - `retain packet validate`: Validate a packet's parts: every issue has a rule, a message and a fix showing the expected shape. Takes a packet id (its local copy when pulled) or a packet folder. Flags: `--dir`.
 - `retain packet status`: A packet's state, task progress, validation and where its local copy is. Flags: `--dir`.
