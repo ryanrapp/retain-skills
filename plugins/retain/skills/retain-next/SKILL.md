@@ -23,7 +23,7 @@ When `pick` is null, say why: none is ready to build, every one is claimed by an
 
 ## 3. Ask
 
-Show the pick and each alternative: its name, title, state, `done/total` and its `reasons`, as Retain gave them, its thread's subject when it has one, and when its `dependencyBase` is not `default`, the dependency branch it would stack onto. When a packet lists other repositories too, say so: only its tasks for this repository are built here. When `totals.blocked` is above zero, say that many wait on a dependency. Then ask which to build:
+Show the pick and each alternative: its name, title (as a markdown link to its `url`, so the user can read it before choosing), state, `done/total` and its `reasons`, as Retain gave them, its thread's subject when it has one, and when its `dependencyBase` is not `default`, the dependency branch it would stack onto. When a packet lists other repositories too, say so: only its tasks for this repository are built here. When `totals.blocked` is above zero, say that many wait on a dependency. Then ask which to build:
 
 - In Claude Code, one AskUserQuestion call with the pick (marked Recommended), each alternative, and None.
 - Elsewhere, ask in plain text and read back the one you understood.
@@ -49,5 +49,6 @@ Hand over to `retain-apply` for `<name>` in the worktree: in Claude Code, load t
 ## Honesty
 
 - The pick is Retain's and the choice is the user's. Never claim, make a worktree or build before the user picked one.
+- Give each packet's `url` exactly as Retain returned it; when there is none, give the name alone and never build a link.
 - Show the reasons Retain returned; never invent a reason or a ranking of your own.
 - Report what each command returned. Never say a packet is claimed unless the command said so.

@@ -66,9 +66,10 @@ This may follow `/retain:explore` in the same conversation, or be the first step
    - A `name_taken` refusal means another open packet of the account, in any repository, has the name: ask for a new name, rename the folder, and create again.
    - Any other failure: say what the command returned and stop.
 
-9. **Report and offer apply.** Do not hold the packet back for a review of its preview images; if you added any, name each and what it shows after creating it. Say nothing about images that were not needed. Say the packet's name, state, folder and repositories (`packet.repos`) exactly as `create` returned them, and the packets it builds on with whether each is ready (`packet.dependsOn`), and that it is in Retain for the user to read. Offer `/retain:apply <name>` to write its requirements and tasks and build it, now or later. With several repositories, say that each repository's tasks are built by its own `/retain:apply <name>`, run in a checkout of that repository.
+9. **Report and offer apply.** Do not hold the packet back for a review of its preview images; if you added any, name each and what it shows after creating it. Say nothing about images that were not needed. Say the packet's name, state, folder and repositories (`packet.repos`) exactly as `create` returned them, and the packets it builds on with whether each is ready (`packet.dependsOn`), and that it is in Retain for the user to read, with its link: `packet.url` as a markdown link on its title, so one click opens it. Offer `/retain:apply <name>` to write its requirements and tasks and build it, now or later. With several repositories, say that each repository's tasks are built by its own `/retain:apply <name>`, run in a checkout of that repository.
 
 ## Reporting
 
 - Say which step you are on and what the commands returned. A part that failed validation failed; show its issues.
 - Never say the design is in Retain unless `create` succeeded.
+- Give the packet's link exactly as `create` returned it in `packet.url`. Never build one from the name or an id: when there is no `url`, give the name and say it is under Work in Retain.

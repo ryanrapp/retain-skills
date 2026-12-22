@@ -47,7 +47,7 @@ The reason is one line naming the evidence: "PR #412 merged; tasks 4.2 and 4.3 a
 
 ## 5. Ask once
 
-Show the four as a short numbered list: name, title, `done/total`, pull requests, and the recommendation with its reason. Then ask:
+Show the four as a short numbered list: name, title (as a markdown link to the list's `url` for it, exactly as returned; when there is none, the title alone, never a link you built), `done/total`, pull requests, and the recommendation with its reason. Then ask:
 
 - In Claude Code, one AskUserQuestion call with one question per packet. Each offers Archive, Drop, Finish and Keep, with the recommendation first and marked (Recommended). A claimed packet gets no question: it is shown as Keep, with its holder.
 - Elsewhere, ask for a reply such as "1 archive, 2 keep, 3 finish, 4 drop", and read back what you understood before acting.

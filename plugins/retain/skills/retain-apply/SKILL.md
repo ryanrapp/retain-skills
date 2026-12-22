@@ -24,7 +24,7 @@ The arguments are the packet's name (lowercase words joined by hyphens, as Retai
 
 ## Steps
 
-1. **Pull.** Run `retain packet pull <name>` in the checkout. It writes the files, links the packet to its thread, and prints `dir`, `state`, `format`, `partsMissing` and `commitsSinceDesign`.
+1. **Pull.** Run `retain packet pull <name>` in the checkout. It writes the files, links the packet to its thread, and prints `dir`, `state`, `format`, `partsMissing` and `commitsSinceDesign`. Tell the user which packet this is with its link: `packet.url` as a markdown link on its title.
    - An `ambiguous_packet` refusal means several packets have that name and none lists this checkout's repository. Ask the user which one, listing each candidate's title, repository, state and last change from the refusal's `candidates`: in Claude Code with the AskUserQuestion tool, elsewhere as a plain question. Then pull it by its `id` and use that id from then on.
    - A refusal because the packet does not list this checkout's repository names the ones it lists: show them to the user and say the packet is built from a checkout of one of those. Only when the user says this repository is part of the change, run `retain packet repos <name> --add <identity>` with this checkout's identity (as the refusal gives it), then pull again. Never add a repository on your own.
    - A refusal because local files changed: show which, and ask before passing `--force`.
@@ -45,7 +45,7 @@ The arguments are the packet's name (lowercase words joined by hyphens, as Retai
 4. **Push.** Run `retain packet push <name>`.
    - A `conflicts` entry means someone edited that part in Retain since the pull: show the user both versions and ask which to keep. Never overwrite Retain's copy without an answer.
    - An `invalid` entry has its issues in `validation`: fix them and push again.
-5. **Review stop.** With `--review`, stop here: say the requirements and tasks are in Retain for review, and that running apply again builds it.
+5. **Review stop.** With `--review`, stop here: say the requirements and tasks are in Retain for review, with the packet's link (`packet.url`), and that running apply again builds it.
 6. **Build.** Build on a branch of its own, in a worktree when the repository's conventions (its `AGENTS.md` or `CLAUDE.md`) or the user ask for one; never straight on the default branch.
    - **Start where its dependencies say.** The branch starts from what `retain packet deps` gave as `dependencyBase` (none means the default branch):
      - `default`: from the default branch, which holds any dependency whose pull request merged.
@@ -71,4 +71,5 @@ The arguments are the packet's name (lowercase words joined by hyphens, as Retai
 
 - Say which step you are on and what the tools returned. A part that failed validation failed; show its issues.
 - Report progress as the tasks file says it is. Never say a task is done that you did not finish and check. In a multi-repo packet, give this repository's progress and name what is left in the others.
+- Link the packet again when you stop, when its pull request is open, and when it is archived, so the user can open its checklist and Build tab. Give `packet.url` exactly as the CLI returned it. Never build a link from the name or an id: when there is no `url`, give the name and say it is under Work in Retain.
 - Archiving is the user's call. It is a snapshot of this build, not a spec anyone keeps up to date.
